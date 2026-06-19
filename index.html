@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DRIP — Drop Culture Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- CART OVERLAY -->
+  <div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+  <!-- CART DRAWER -->
+  <div class="drawer" id="drawer">
+    <div class="drawer-hd">
+      <h3>Your Cart</h3>
+      <button class="drawer-x" onclick="closeCart()">✕</button>
+    </div>
+    <div class="drawer-bd" id="drawerBd"></div>
+    <div class="drawer-ft">
+      <div class="total-row">
+        <span class="total-lbl">Total</span>
+        <span class="total-val" id="totalVal">$0</span>
+      </div>
+      <button class="co-btn" onclick="checkout()">Checkout Now</button>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="logo">DR<span>I</span>P</a>
+    <ul class="nav-links">
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#lookbook">Lookbook</a></li>
+      <li><a href="#newsletter">Drops</a></li>
+    </ul>
+    <button class="cart-btn" onclick="openCart()">
+      Cart <span class="cart-num" id="cartNum">0</span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">New Drop — SS26</div>
+      <h1 class="hero-title">
+        WEAR<br>
+        <span class="stroke">THE</span><br>
+        <span class="red">CULTURE</span>
+      </h1>
+      <p class="hero-desc">Limited drops. No restocks. Pieces built for those who move first and ask questions never.</p>
+      <div class="hero-btns">
+        <a href="#shop" class="btn-red">Shop the Drop</a>
+        <a href="#lookbook" class="btn-ghost">View Lookbook</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img
+        src="https://images.unsplash.com/photo-1509631179647-0177331693ae?w=900&h=1100&fit=crop&auto=format"
+        alt="Hero model"
+        onerror="this.parentElement.style.background='linear-gradient(160deg,#1a0a0a,#2a1010)';this.style.display='none'"
+      >
+      <div class="hero-badge">
+        <strong>48H</strong>
+        <span>Flash Drop Only</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+
+  <!-- SHOP -->
+  <section class="products" id="shop">
+    <div class="sec-head reveal">
+      <div>
+        <div class="sec-label">The Drop</div>
+        <h2 class="sec-title">NEW <span class="stroke">ARRIVALS</span></h2>
+      </div>
+      <a href="#" class="link-all">All Products →</a>
+    </div>
+    <div class="filters reveal">
+      <button class="fil on" onclick="doFilter('all', this)">All</button>
+      <button class="fil" onclick="doFilter('tops', this)">Tops</button>
+      <button class="fil" onclick="doFilter('bottoms', this)">Bottoms</button>
+      <button class="fil" onclick="doFilter('outerwear', this)">Outerwear</button>
+      <button class="fil" onclick="doFilter('accessories', this)">Accessories</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- LOOKBOOK -->
+  <div class="lookbook" id="lookbook">
+    <div class="lookbook-img">
+      <img
+        src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&h=1000&fit=crop&auto=format"
+        alt="Lookbook"
+        onerror="this.parentElement.style.background='#111';this.style.display='none'"
+      >
+    </div>
+    <div class="lookbook-text reveal">
+      <div class="sec-label">SS26 Lookbook</div>
+      <h2 class="lookbook-title">THE <span class="stroke">STREETS</span><br>SPEAK</h2>
+      <p class="lookbook-desc">This season is about intention. Every stitch placed where the culture demands it. Shot on location across five cities.</p>
+      <a href="#shop" class="btn-red">Shop the Look</a>
+    </div>
+  </div>
+
+  <!-- NEWSLETTER -->
+  <div class="newsletter" id="newsletter">
+    <div>
+      <h2 class="nl-title">GET THE DROP<br>BEFORE ANYONE</h2>
+      <p class="nl-sub">Early access. Exclusive discounts. No spam. Just the notification when it drops.</p>
+    </div>
+    <div class="nl-form">
+      <input type="email" placeholder="your@email.com" id="emailInp">
+      <button onclick="subscribe()">Notify Me</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="foot-brand">
+      <a href="#" class="logo">DR<span>I</span>P</a>
+      <p>Limited drops. No restocks. Culture-first streetwear for those who move first.</p>
+    </div>
+    <div class="foot-col">
+      <h5>Shop</h5>
+      <ul>
+        <li><a href="#">New Arrivals</a></li>
+        <li><a href="#">Tops</a></li>
+        <li><a href="#">Bottoms</a></li>
+        <li><a href="#">Outerwear</a></li>
+        <li><a href="#">Accessories</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h5>Help</h5>
+      <ul>
+        <li><a href="#">Sizing Guide</a></li>
+        <li><a href="#">Shipping</a></li>
+        <li><a href="#">Returns</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="foot-col">
+      <h5>Connect</h5>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">TikTok</a></li>
+        <li><a href="#">Twitter / X</a></li>
+        <li><a href="#">Discord</a></li>
+      </ul>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 DRIP. All rights reserved.</span>
+      <span>Culture first. Always.</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toastEl"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
